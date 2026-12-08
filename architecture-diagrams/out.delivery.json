@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ff492070-f311-4868-a413-a27fdbe62800",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\Sumanth\\Desktop\\Automation_rag\\architecture-diagrams\\candidate.json",
+  "output": "C:\\Users\\Sumanth\\Desktop\\Automation_rag\\architecture-diagrams\\out.html",
+  "specification": {
+    "sha256": "e08a33a4a8bff0463fa1e80b803773079da2f420a0b1f1a12ed07c9282486dfc",
+    "bytes": 2759
+  },
+  "artifact": {
+    "sha256": "47af323f97db42b942310cc460c7f511a0d5e9df8bd880395b265929efebff9b",
+    "bytes": 950655
+  }
+}

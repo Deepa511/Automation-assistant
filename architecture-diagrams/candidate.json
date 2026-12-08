@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": {"mode": "auto"},
+  "meta": {
+    "title": "Automation Assistant",
+    "output": "automation-assistant.html",
+    "quality_profile": "showcase",
+    "repository": {"url": "https://github.com/Deepa511/Automation-assistant.git", "revision": "d982598f3b556f399063c0fc970b39d5e8f6226c"}
+  },
+  "components": [
+    {"id": "user", "type": "external", "label": "User", "sublabel": "browser", "sources": [{"path": "app.py", "line": 249, "end_line": 268}]},
+    {"id": "ui", "type": "frontend", "label": "Gradio chat UI", "sublabel": "name pop-up + ChatInterface", "sources": [{"path": "app.py", "line": 243, "end_line": 268}]},
+    {"id": "app", "type": "backend", "label": "answer()", "sublabel": "RAG pipeline in app.py", "sources": [{"path": "app.py", "line": 174, "end_line": 223}]},
+    {"id": "retrieve", "type": "backend", "label": "retrieve()", "sublabel": "top-3 + neighbour chunks", "sources": [{"path": "app.py", "line": 131, "end_line": 155}]},
+    {"id": "chroma", "type": "database", "label": "ChromaDB", "sublabel": "chroma_db, cosine", "sources": [{"path": "app.py", "line": 62, "end_line": 62}]},
+    {"id": "ollama", "type": "cloud", "label": "Ollama (local)", "sublabel": "nomic-embed-text, qwen2.5:7b", "sources": [{"path": "app.py", "line": 11, "end_line": 14}]},
+    {"id": "ingest", "type": "backend", "label": "scripts/ingest.py", "sublabel": "PDF to chunks to index", "sources": [{"path": "scripts/ingest.py", "line": 85, "end_line": 120}]},
+    {"id": "pdfs", "type": "external", "label": "Fictional manuals", "sublabel": "data/raw/*.pdf", "sources": [{"path": "scripts/ingest.py", "line": 85, "end_line": 89}]}
+  ],
+  "connections": [
+    {"id": "user-ui", "from": "user", "to": "ui", "label": "question", "variant": "emphasis"},
+    {"id": "ui-app", "from": "ui", "to": "app"},
+    {"id": "app-retrieve", "from": "app", "to": "retrieve", "label": "search"},
+    {"id": "retrieve-chroma", "from": "retrieve", "to": "chroma", "label": "query"},
+    {"id": "retrieve-ollama", "from": "retrieve", "to": "ollama", "label": "embed", "variant": "dashed"},
+    {"id": "app-ollama", "from": "app", "to": "ollama", "label": "stream answer", "variant": "dashed"},
+    {"id": "pdfs-ingest", "from": "pdfs", "to": "ingest", "label": "read"},
+    {"id": "ingest-ollama", "from": "ingest", "to": "ollama", "label": "embed", "variant": "dashed"},
+    {"id": "ingest-chroma", "from": "ingest", "to": "chroma", "label": "store chunks"}
+  ],
+  "cards": [
+    {"dot": "emerald", "title": "Runtime", "items": ["Chat only, fully local", "Answers cite only the sections they use"]},
+    {"dot": "cyan", "title": "Offline step", "items": ["ingest.py rebuilds the index from the PDFs"]}
+  ]
+}
