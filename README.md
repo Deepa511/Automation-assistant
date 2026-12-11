@@ -10,8 +10,6 @@ The app asks for your name, then answers only from the manuals and cites the sec
 
 ![Name pop-up of the Automation Assistant](docs/images/name-popup.png)
 
-![A chat answer with its source and response time](docs/images/chat-answer.png)
-
 ## Architecture diagram
 <img width="4432" height="3760" alt="automation-assistant" src="https://github.com/user-attachments/assets/b30cdffc-c844-4343-96c7-8562035d999a" />
 
