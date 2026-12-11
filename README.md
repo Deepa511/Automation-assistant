@@ -89,6 +89,3 @@ See [DATA_SOURCES.md](DATA_SOURCES.md). Raw data in `data/raw/` and the generate
 
 ## Disclaimer
 **The documents are fictional.** Only open data and fictional documents are used. No company data, names or part numbers.
-
-## License
-TBD
